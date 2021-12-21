@@ -1,7 +1,5 @@
 package com.taitan.leetcode.middle;
 
-import java.util.HashSet;
-
 /**
  * Copyright 2020-2030 邹德翔 All Rights Reserved.
  *
@@ -40,43 +38,12 @@ public class MinSubString {
 
     public static void main(String[] args) {
 
-        System.out.println(lengthOfLongestSubstring("pww"));
+//        System.out.println(lengthOfLongestSubstring("pww"));
     }
-
     /**
-     *
-     * @param str pwwkew
-     * @return
-     *
-     * 以这个字符串为例：abcabcbb，当 i 等于 3 时，也就是指向了第二个 a, 此时我就需要查之前有没有出现过 a,
-     * 如果出现了是在哪一个位置出现的。然后通过 last[index] 查到等于 1, 也就是说，如果 start 依然//不//等于 0 的话，
-     * 那么当前窗口就有两个 a 了，也就是字符串重复了，所以我们需要移动当前窗口的 start 指针，
-     * 移动到什么地方呢？移动到什么地方，窗口内就没有重复元素了呢？
-     * 对了，就是 a 上一次出现的位置的下一个位置，就是 1 + 1 = 2。当 start == 2,
-     * 当前窗口就没有了重复元素，那么以当前字符为结尾的最长无重复子串就是 bca,然后再和之前的 res 取最大值。然后 i 指向后面的位置，按照同样思路计算
      */
-    public static int lengthOfLongestSubstring(String str) {
+    public static int lengthOfLongestSubstring2(String str) {
 
-        int[] last = new int[128];
-
-        for (int i = 0; i < 128; i++) {
-            last[i] = -1;
-        }
-
-        int len = str.length();
-
-        int res = 0;
-        int start = 0; // 窗口开始位置
-
-        for (int i = 0; i < len; i++) {
-
-            int index = str.charAt(i); // p -> assic -> num -> 112 -> 119 -> 119 ->
-            start = Math.max(start, last[index]); // Math.max(0, -1) -> 0 -> 0 -> 2
-            res   = Math.max(res, i - start + 1); // Math.max(0, 1) -> 1 -> 2 -> 2
-            last[index] = i + 1; // last[112] = 1 last[119]=2 last[119]=3
-        }
-
-
-        return res;
+        return 0;
     }
 }
