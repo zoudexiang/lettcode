@@ -1,4 +1,4 @@
-package com.taitan.leetcode.easy;
+package com.taitan.leetcode.double_point;
 
 import com.taitan.leetcode.bean.ListNode;
 
