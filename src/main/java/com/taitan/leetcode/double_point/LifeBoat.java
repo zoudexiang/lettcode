@@ -1,4 +1,4 @@
-package com.taitan.leetcode.middle;
+package com.taitan.leetcode.double_point;
 
 import java.util.Arrays;
 
