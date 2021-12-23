@@ -1,6 +1,7 @@
 package com.taitan.leetcode.double_point;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -45,31 +46,33 @@ public class ThreeSumIsZero {
     }
 
     /**
+     * 此题有难度，没有完成
      * 双指针解法 将三数之和变成两数之和的问题
      * @param nums
      * @return
      */
     public List<List<Integer>> threeSum(int[] nums) {
 
+        Arrays.sort(nums);
+
         List<List<Integer>> list = new ArrayList<>();
 
-        for (int i = 0; i < nums.length; i++) {
+        for (int i = 0; i < nums.length && nums[i] >= 0; i++) {
 
             int left = i+1;
             int right = nums.length - 1;
 
             while (left < right) {
 
-                if (nums[left] + nums[left-1] + nums[right] == 0) {
+                if (nums[left] + nums[right] == - nums[i]) {
                     ArrayList<Integer> single = new ArrayList<>();
                     single.add(nums[left]);
-                    single.add(nums[left-1]);
                     single.add(nums[right]);
+                    single.add(nums[i]);
                     list.add(single);
                 }
 
                 right--;
-
             }
         }
         return list;

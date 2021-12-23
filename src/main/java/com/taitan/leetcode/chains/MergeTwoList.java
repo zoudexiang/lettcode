@@ -1,4 +1,4 @@
-package com.taitan.leetcode.easy;
+package com.taitan.leetcode.chains;
 
 import com.taitan.leetcode.bean.ListNode;
 
@@ -45,12 +45,10 @@ public class MergeTwoList {
      */
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
 
-        ListNode res = new ListNode();
-
         if (list1 == null) return list2;
         if (list2 == null) return list1;
 
-        res = list1.val < list2.val ? list1 : list2;
+        ListNode res = list1.val < list2.val ? list1 : list2;
 
         res.next = mergeTwoLists(res.next, list1.val >= list2.val ? list1 : list2);
 
