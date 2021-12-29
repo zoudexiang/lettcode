@@ -47,7 +47,7 @@ public class ClimbStairs {
      * 时间复杂度 O(n)
      * @param arr
      * @param n
-     * @return
+     * @return 菲波那切数列 1 2 3 5 8 13
      */
     private static int climbStairs(int[] arr, int n) {
         if (n == 1) {
