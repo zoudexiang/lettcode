@@ -42,37 +42,46 @@ public class ThreeSumIsZero {
     public static void main(String[] args) {
         int[] arr = {-1,0,1,2,-1,-4};
 
-        System.out.println();
+        System.out.println(threeSum(arr));
     }
 
     /**
-     * 此题有难度，没有完成
+     * 此题有难度，思路 排序 + 对撞指针
      * 双指针解法 将三数之和变成两数之和的问题
-     * @param nums
+     * @param nums [-1, 0, 1, 2, -1, -4] -> [-4, -1, -1, 0, 1, 2, 2]
+     *             [-2, -1, -1, 1, 1]
      * @return
      */
-    public List<List<Integer>> threeSum(int[] nums) {
+    public static List<List<Integer>> threeSum(int[] nums) {
 
         Arrays.sort(nums);
 
         List<List<Integer>> list = new ArrayList<>();
 
-        for (int i = 0; i < nums.length && nums[i] >= 0; i++) {
+        for (int i = 0; i < nums.length - 2 && nums[i] <= 0; i++) {
 
-            int left = i+1;
+            int left = i + 1;
             int right = nums.length - 1;
 
-            while (left < right) {
+            while (left < right && nums[left] + nums[right] >= 0) {
 
-                if (nums[left] + nums[right] == - nums[i]) {
-                    ArrayList<Integer> single = new ArrayList<>();
-                    single.add(nums[left]);
-                    single.add(nums[right]);
-                    single.add(nums[i]);
-                    list.add(single);
+                if (nums[left] + nums[right] < -nums[i]) {
+                    left++;
+                    continue;
+                } else if (nums[left] + nums[right] > -nums[i]) {
+                    right--;
+                    continue;
+                } else {
+                    if (nums[left] > nums[i]) {
+                        /** [-4, -1, -1, 0, 1, 2, 2] */
+                        List<Integer> tmpList = new ArrayList<>();
+                        tmpList.add(nums[i]);
+                        tmpList.add(nums[left]);
+                        tmpList.add(nums[right]);
+                        list.add(tmpList);
+                    }
+                    left++;
                 }
-
-                right--;
             }
         }
         return list;
