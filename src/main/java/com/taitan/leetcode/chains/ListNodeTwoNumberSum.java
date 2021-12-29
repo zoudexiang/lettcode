@@ -1,4 +1,6 @@
-package com.taitan.leetcode.middle;
+package com.taitan.leetcode.chains;
+
+import com.taitan.leetcode.bean.ListNode;
 
 /**
  * Copyright 2020-2030 邹德翔 All Rights Reserved.
@@ -36,56 +38,47 @@ package com.taitan.leetcode.middle;
  */
 public class ListNodeTwoNumberSum {
 
-    public class ListNode {
-
-        int val;
-        ListNode next;
-
-        ListNode() {}
-
-        ListNode(int val) {
-            this.val = val;
-        }
-
-        ListNode(int val, ListNode next) {
-            this.val = val;
-            this.next = next;
-        }
-    }
-
     public static void main(String[] args) {
-//        addTwoNumbers();
-    }
+        ListNode l1 = new ListNode(2);
+        l1.next = new ListNode(4);
+        l1.next.next = new ListNode(3);
 
-    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+        ListNode l2 = new ListNode(5);
+        l2.next = new ListNode(6);
+        l2.next.next = new ListNode(4);
 
-        return addTwoNumbers2(l1, l2, 0);
+        System.out.println(addTwoNumbers(l1, l2));
     }
 
     /**
      *
-     * @param l1
-     * @param l2
-     * @param a
+     * @param l1 2 -> 4 -> 3
+     * @param l2 5 -> 6 -> 4
      * @return
      */
-    public ListNode addTwoNumbers2(ListNode l1, ListNode l2, int a) {
+    public static ListNode addTwoNumbers(ListNode l1, ListNode l2) {
 
-        if (l1 == null && l2 == null) {
-            return a == 0 ? null : new ListNode(a);
+        ListNode root = new ListNode(0);
+        ListNode cursor = root;
+
+        int carry = 0;
+
+        while(l1 != null || l2 != null || carry != 0) {
+            int x = l1 != null ? l1.val : 0;
+            int y = l2 != null ? l2.val : 0;
+            int sumVal = x + y + carry;
+
+            carry = sumVal / 10;
+
+            ListNode sumNode = new ListNode(sumVal % 10);
+            cursor.next = sumNode;
+            cursor = sumNode;
+
+            if(l1 != null) l1 = l1.next;
+            if(l2 != null) l2 = l2.next;
         }
 
-        if (l1 != null) {
-            a += l1.val;
-            l1 = l1.next;
-        }
-
-        if (l2 != null) {
-            a += l2.val;
-            l1 = l2.next;
-        }
-
-        return new ListNode(a % 10, addTwoNumbers2(l1, l2, a / 10));
+        return root.next;
     }
 }
 
