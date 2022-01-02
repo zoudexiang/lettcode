@@ -2,6 +2,7 @@ package com.taitan.leetcode.double_point;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 
 /**
@@ -40,30 +41,40 @@ import java.util.List;
 public class ThreeSumIsZero {
 
     public static void main(String[] args) {
-        int[] arr = {-1,0,1,2,-1,-4};
+//        int[] arr = {-1, 0, 1, 2, -1, 4};
+        int[] arr = {3, 0, 3, 2, -4, 0, -3, 2, 2, 0, -1, -5};
+//        int[] arr = {1, 1, -2};
+//        int[] arr = {0};
 
         System.out.println(threeSum(arr));
     }
 
     /**
-     * 此题有难度，思路 排序 + 对撞指针
-     * 双指针解法 将三数之和变成两数之和的问题
+     * 思路 排序 + 双指针解法 -> 对撞指针
+     * 去重用 HashSet
      * @param nums [-1, 0, 1, 2, -1, -4] -> [-4, -1, -1, 0, 1, 2, 2]
      *             [-2, -1, -1, 1, 1]
      * @return
      */
     public static List<List<Integer>> threeSum(int[] nums) {
 
+        List<List<Integer>> list = new ArrayList<>();
+
+        if (nums.length < 3) {
+            return list;
+        }
+
         Arrays.sort(nums);
 
-        List<List<Integer>> list = new ArrayList<>();
+        HashSet<String> set = new HashSet<>();
 
         for (int i = 0; i < nums.length - 2 && nums[i] <= 0; i++) {
 
             int left = i + 1;
             int right = nums.length - 1;
 
-            while (left < right && nums[left] + nums[right] >= 0) {
+            /** [-1, -1, 0, 1, 2, 2] */
+            while (left < right) {
 
                 if (nums[left] + nums[right] < -nums[i]) {
                     left++;
@@ -72,8 +83,10 @@ public class ThreeSumIsZero {
                     right--;
                     continue;
                 } else {
-                    if (nums[left] > nums[i]) {
-                        /** [-4, -1, -1, 0, 1, 2, 2] */
+
+                    String key = nums[i] + "" + nums[left] + "" + nums[right];
+                    if (!set.contains(key)) {
+                        set.add(key);
                         List<Integer> tmpList = new ArrayList<>();
                         tmpList.add(nums[i]);
                         tmpList.add(nums[left]);
