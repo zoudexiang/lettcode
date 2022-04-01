@@ -34,7 +34,52 @@ public class AddStrings {
 
     public static void main(String[] args) {
 
-        System.out.println(addStrings("0", "0"));
+        System.out.println("456".substring(3, 4));
+
+//        System.out.println(addStrings1("456", "77"));
+    }
+
+
+    public static String addStrings1(String num1, String num2) {
+
+        String shortNum = "";
+        String longNum = "";
+        if (num1.length() >= num2.length()) {
+            longNum = new StringBuffer(num1).reverse().toString();
+            shortNum = new StringBuffer(num2).reverse().toString();
+        } else {
+            longNum = new StringBuffer(num2).reverse().toString();
+            shortNum = new StringBuffer(num1).reverse().toString();
+        }
+
+        StringBuilder builder = new StringBuilder();
+
+        int temp = 0;
+        for (int i = 0; i < longNum.length(); i++) {
+
+            String longChar = longNum.substring(i, i + 1);
+
+            if (i >= shortNum.length() - 1) {
+                // 都有位
+
+                String shortChar = shortNum.substring(i, i + 1);
+
+                builder.append(Integer.parseInt((longChar + shortChar + temp)) % 10 + "");
+
+                temp = Integer.parseInt((longChar + shortChar + temp)) / 10;
+            } else {
+                // 只有长串有位
+                builder.append(Integer.parseInt((longChar + temp)) % 10 + "");
+                temp = Integer.parseInt((longChar + temp)) / 10;
+
+                if (i == longNum.length() - 1) {
+                    builder.append(temp + "");
+                }
+            }
+        }
+
+
+        return builder.reverse().toString();
     }
 
     /**

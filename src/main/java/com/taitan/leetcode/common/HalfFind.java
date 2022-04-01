@@ -35,8 +35,10 @@ public class HalfFind {
             to = middle - 1;
         } else if (temp < key) {
             from = middle + 1;
-        } else {
+        } else if (temp == key){
             return middle;
+        } else {
+            return Integer.MIN_VALUE;
         }
         return findValue(arr, from, to, key);
     }

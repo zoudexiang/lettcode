@@ -1,4 +1,4 @@
-package com.taitan.leetcode.easy;
+package com.taitan.leetcode.stack;
 
 import java.util.HashMap;
 import java.util.Stack;
@@ -58,7 +58,7 @@ public class IsValid {
      * @return
      */
     public static boolean isValid(String s) {
-        // )
+        // }])
         Stack<Character> stack = new Stack<>();
 
         for(char c: s.toCharArray()) {

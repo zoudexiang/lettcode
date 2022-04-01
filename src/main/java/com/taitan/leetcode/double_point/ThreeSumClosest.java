@@ -49,8 +49,8 @@ public class ThreeSumClosest {
      * 排序 -> 遍历 -> 对撞指针
      * 时间复杂度为 O(n^2)
      * 也可使用暴力求解, 时间复杂度为 O(n^3)
-     * @param nums
-     * @param target
+     * @param nums   [-1,2,1,-4]
+     * @param target 1
      * @return
      */
     public static int threeSumClosest(int[] nums, int target) {

@@ -76,7 +76,7 @@ public class MaxArea {
                 area = min_val * size;
             }
 
-            if(min_val == height[left]) {
+            if (min_val == height[left]) {
                 left++;
             } else {
                 right--;

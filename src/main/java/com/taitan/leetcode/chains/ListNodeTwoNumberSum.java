@@ -51,12 +51,55 @@ public class ListNodeTwoNumberSum {
     }
 
     /**
-     *
+     * 自己的
+     * @param left 2 -> 4 -> 3
+     * @param right 5 -> 6 -> 4
+     * @return
+     */
+    public static ListNode addTwoNumbers(ListNode left, ListNode right) {
+
+        ListNode res = new ListNode(0);
+
+        ListNode tmp1 = left;
+        ListNode tmp2 = right;
+
+        // 进位
+        int s = 0;
+
+        while (tmp1.next == null || tmp2.next == null) {
+
+            // 都不为空
+            if (left.next != null && right.next != null) {
+                int val = left.val + right.val + s;
+                s = val / 10;
+                int g = val % 10;
+                res.val = g;
+                left = left.next;
+                right = right.next;
+            }
+
+            // 左链表为空
+            if (left.next == null) {
+
+            }
+
+            // 右链表为空
+            if (right.next == null) {
+
+            }
+
+        }
+        return res;
+    }
+
+
+    /**
+     * 网上的
      * @param l1 2 -> 4 -> 3
      * @param l2 5 -> 6 -> 4
      * @return
      */
-    public static ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+    public static ListNode addTwoNumbers1(ListNode l1, ListNode l2) {
 
         ListNode root = new ListNode(0);
         ListNode cursor = root;
