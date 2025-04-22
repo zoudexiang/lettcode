@@ -32,9 +32,39 @@ public class MaxLengthPublicPrefix {
     public static void main(String[] args) {
 
 //        String[] arr = {"c","acc","ccc"};
-//        String[] arr = {"flower","flow","flight"};
-        String[] arr = {"a"};
-        System.out.println(longestCommonPrefix(arr));
+        String[] arr = {"flower","flow","flight"};
+//        String[] arr = {"a"};
+        System.out.println(longestCommonPrefix1(arr));
+    }
+
+    // 思路：贪心算法
+    public static String longestCommonPrefix1(String[] strs) {
+
+        String res = "";
+
+        if (strs.length == 0) {
+            return res;
+        }
+
+        if (strs.length == 1) {
+            return strs[0];
+        }
+
+        String prefix = strs[0];
+
+        for (int i = 1; i < strs.length; i++) {
+            if (!strs[i].startsWith(prefix)) {
+                prefix = prefix.substring(0, prefix.length() - 1);
+                i = 0;
+                continue;
+            }
+            if (i == strs.length - 1) {
+                res = prefix;
+                break;
+            }
+        }
+
+        return res;
     }
 
     /**

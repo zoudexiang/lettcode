@@ -41,7 +41,38 @@ public class Palindrome {
 
     public static void main(String[] args) {
 
-        System.out.println(isPalindrome(1234567899));
+        System.out.println(isPalindrome1(1234554321));
+    }
+
+    // 思路：对撞指针
+    public static boolean isPalindrome1(int x) {
+        boolean isPalindrome = true;
+
+        if (x < 10 && x >= 0) {
+            return true;
+        }
+
+        if (x < 0) {
+            return false;
+        }
+
+        char[] arr = String.valueOf(x).toCharArray();
+
+        int leftPoint = 0;
+        int rightPoint = arr.length - 1;
+
+        for (int i = 0; i < arr.length / 2; i++) {
+            if (arr[leftPoint] == arr[rightPoint]) {
+                leftPoint++;
+                rightPoint--;
+                continue;
+            } else {
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        return isPalindrome;
     }
 
     public static boolean isPalindrome(int x) {
